@@ -6,7 +6,3 @@ allowBuilds:
 minimumReleaseAge: 4320
 minimumReleaseAgeExclude:
   - "@arphi/*"
-# Workaround: `eslint-plugin-jsx-a11y` is not yet compatible with ESLint 10
-peerDependencyRules:
-  allowedVersions:
-    "eslint-plugin-jsx-a11y>eslint": "10"

@@ -62,10 +62,9 @@ export const isKeyExistIn = <O extends object, K extends string>(
  */
 export const isAvailableLocale = (
   locale: string | null | undefined
-): locale is AvailableLocale => {
-  if (isNullish(locale)) return false;
-  return (CONFIG.LANGUAGES.AVAILABLE as readonly string[]).includes(locale);
-};
+): locale is AvailableLocale =>
+  !isNullish(locale) &&
+  (CONFIG.LANGUAGES.AVAILABLE as readonly string[]).includes(locale);
 
 /**
  * Check if the given locale is the default one.
@@ -114,13 +113,9 @@ export const isValidLanguageCode = (code: string): code is LanguageCode =>
  * @param {unknown} medium - The medium to validate.
  * @returns {boolean} True if the medium is valid.
  */
-export const isValidSocialMedium = (
-  medium: unknown
-): medium is SocialMedium => {
-  if (typeof medium !== "string") return false;
-
-  return (SOCIAL_MEDIA as readonly string[]).includes(medium);
-};
+export const isValidSocialMedium = (medium: unknown): medium is SocialMedium =>
+  typeof medium === "string" &&
+  (SOCIAL_MEDIA as readonly string[]).includes(medium);
 
 /**
  * Check if the given value is a valid theme.

@@ -94,8 +94,9 @@ const capitalizeStoryFilename = (filename: string): string =>
  */
 const removeLastStoriesDir = (pathParts: string[]): string[] => {
   const dirIdx = pathParts.lastIndexOf("stories");
-  if (dirIdx === -1) return pathParts;
-  return [...pathParts.slice(0, dirIdx), ...pathParts.slice(dirIdx + 1)];
+  return dirIdx === -1
+    ? pathParts
+    : [...pathParts.slice(0, dirIdx), ...pathParts.slice(dirIdx + 1)];
 };
 
 /**
@@ -141,9 +142,9 @@ type StoryPathInfo = {
   label: string;
   /** The absolute path of the story file. */
   path: string;
-  /** The story route. */
+  /** The URL path where the story is served, including the base. */
   route: string;
-  /** The story slug. */
+  /** The path identifying the story, relative to the base route. */
   slug: string;
   /** A virtual module id associated to the story. */
   virtualModuleId: string;
@@ -175,9 +176,9 @@ const parseStoryPath = ({
 type IndexPathInfo = {
   /** A label computed from the directory name. */
   label: string;
-  /** The index route. */
+  /** The URL path where the index page is served, including the base. */
   route: string;
-  /** The index slug. */
+  /** The path relative to the base route, or the base itself for the root index. */
   slug: string | undefined;
 };
 
@@ -304,7 +305,7 @@ const formatStories = (
 type GetStoriesConfig = {
   /** The base route where to inject the routes. */
   base: string;
-  /** The stories paths. */
+  /** The paths of the story files, relative to the source directory. */
   paths: string[];
   /** An absolute path to the source directory. */
   src: string;

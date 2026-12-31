@@ -3,14 +3,14 @@ import type { ComponentProps } from "astro/types";
 import { beforeEach, describe, expect, it } from "vitest";
 import ContentPage from "./content-page.astro";
 
-type LocalTestContext = {
-  container: AstroContainer;
-};
-
 const getAstroImagePrefix = (src: string) =>
   `/_image/?href=${encodeURIComponent(src)}`;
 
 describe("ContentPage", () => {
+  type LocalTestContext = {
+    container: AstroContainer;
+  };
+
   beforeEach<LocalTestContext>(async (context) => {
     context.container = await AstroContainer.create();
   });

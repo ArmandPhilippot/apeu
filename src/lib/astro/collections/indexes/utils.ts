@@ -13,11 +13,7 @@ export const flattenAndSortByHierarchy = <T extends { id: string }>(
     const aDepth = a.id.split("/").length;
     const bDepth = b.id.split("/").length;
 
-    // First sort by depth (parents before children)
-    if (aDepth !== bDepth) {
-      return aDepth - bDepth;
-    }
-
-    // Then sort alphabetically for consistent ordering
-    return a.id.localeCompare(b.id);
+    // Sort by depth first (parents before children), then alphabetically for
+    // consistent ordering.
+    return aDepth === bDepth ? a.id.localeCompare(b.id) : aDepth - bDepth;
   });

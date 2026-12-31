@@ -80,8 +80,9 @@ export const useI18n: UseI18n = (
   const translate: TranslateSingularKeys = (key, interpolations) => {
     const message = messages[key];
 
-    if (interpolations === undefined) return message;
-    return replaceInterpolationsInMsg(message, interpolations);
+    return interpolations === undefined
+      ? message
+      : replaceInterpolationsInMsg(message, interpolations);
   };
 
   const translatePlural: TranslatePluralKeys = (

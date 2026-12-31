@@ -3,14 +3,14 @@ import { beforeEach, describe, expect, it } from "vitest";
 import favicon from "../../../assets/favicon.png";
 import Img from "./img.astro";
 
-type LocalTestContext = {
-  container: AstroContainer;
-};
-
 const getAstroImagePrefix = (src: string) =>
   `/_image/?href=${encodeURIComponent(src)}`;
 
 describe("Img", () => {
+  type LocalTestContext = {
+    container: AstroContainer;
+  };
+
   beforeEach<LocalTestContext>(async (context) => {
     context.container = await AstroContainer.create();
   });

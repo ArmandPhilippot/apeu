@@ -99,17 +99,12 @@ const isListingPageId = (pageId: string): boolean =>
  */
 export const isListingRelatedEntries = (
   entry: QueriedCollectionEntry<CollectionKey, "full">
-): entry is PageWithRelatedEntries => {
-  if (
-    (ID_BASED_LISTING_COLLECTIONS as CollectionKey[]).includes(entry.collection)
-  ) {
-    return isListingPageId(entry.id);
-  }
-
-  return (ALWAYS_LISTING_COLLECTIONS as CollectionKey[]).includes(
-    entry.collection
-  );
-};
+): entry is PageWithRelatedEntries =>
+  (ID_BASED_LISTING_COLLECTIONS as CollectionKey[]).includes(entry.collection)
+    ? isListingPageId(entry.id)
+    : (ALWAYS_LISTING_COLLECTIONS as CollectionKey[]).includes(
+        entry.collection
+      );
 
 /**
  * Checks if the given page should be paginated.

@@ -33,7 +33,5 @@ export const toUpperCase = <T extends string>(str: T): Uppercase<T> =>
  * @param {string} str - A string.
  * @returns {string} The string without trailing slash.
  */
-export const removeTrailingSlashes = (str: string): string => {
-  if (!str.endsWith("/")) return str;
-  return str.replaceAll(/\/+$/g, "");
-};
+export const removeTrailingSlashes = (str: string): string =>
+  str.endsWith("/") ? str.replaceAll(/\/+$/g, "") : str;

@@ -15,11 +15,10 @@ import { isAvailableLocale } from "../../utils/type-guards";
  */
 export const getCurrentLocale = (
   locale: string | undefined
-): AvailableLocale => {
-  if (typeof locale === "string" && isAvailableLocale(locale)) return locale;
-
-  return CONFIG.LANGUAGES.DEFAULT;
-};
+): AvailableLocale =>
+  typeof locale === "string" && isAvailableLocale(locale)
+    ? locale
+    : CONFIG.LANGUAGES.DEFAULT;
 
 /**
  * Checks if the route is localized by matching the first segment.
@@ -29,6 +28,6 @@ export const getCurrentLocale = (
  */
 export const isLocalizedRoute = (route: string): boolean => {
   // eslint-disable-next-line @typescript-eslint/no-magic-numbers -- We only care about the first two segments.
-  const [_, firstSegment] = route.split("/", 2);
-  return isAvailableLocale(firstSegment ?? "");
+  const [_, firstSegment = ""] = route.split("/", 2);
+  return isAvailableLocale(firstSegment);
 };

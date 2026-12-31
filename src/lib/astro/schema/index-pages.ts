@@ -11,14 +11,16 @@ export const indexPages = defineCollection({
         i18n: i18nSchema("index.pages").optional(),
         minCardSize: z.string().optional(),
       })
-      .transform(({ isDraft, publishedOn, updatedOn, ...page }) => {
-        return {
-          ...page,
-          meta: {
-            isDraft,
-            publishedOn,
-            updatedOn: updatedOn ?? publishedOn,
-          },
-        };
-      }),
+      .transform(
+        ({ isDraft, publishedOn, updatedOn = publishedOn, ...page }) => {
+          return {
+            ...page,
+            meta: {
+              isDraft,
+              publishedOn,
+              updatedOn,
+            },
+          };
+        }
+      ),
 });

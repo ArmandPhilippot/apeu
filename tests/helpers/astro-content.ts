@@ -267,8 +267,7 @@ export const setupCollectionMocks = (
       const mockedEntries = entriesByCollection[collection] ?? [];
       return mockedEntries.filter((entry) => {
         const matchesCollection = entry.collection === collection;
-        const passesFilter =
-          typeof filterFn === "function" ? filterFn(entry) : true;
+        const passesFilter = typeof filterFn !== "function" || filterFn(entry);
         return matchesCollection && passesFilter;
       });
     }

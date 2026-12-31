@@ -6,8 +6,8 @@ export default arphi({
   tests: true,
   typescript: true,
   overrides: {
-    javascript: {
-      "one-var": "off",
+    unicorn: {
+      "unicorn/prefer-smaller-scope": ["error", { checkTypeAliases: false }],
     },
   },
 });

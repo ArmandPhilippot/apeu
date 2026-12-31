@@ -43,11 +43,11 @@ vi.mock("../../../utils/constants", async (importOriginal) => {
   };
 });
 
-type LocalTestContext = {
-  container: AstroContainer;
-};
-
 describe("Layout", () => {
+  type LocalTestContext = {
+    container: AstroContainer;
+  };
+
   beforeAll(() => {
     const mockEntries = createMockEntries([
       { collection: "pages", id: "en/home", data: { title: "Home" } },

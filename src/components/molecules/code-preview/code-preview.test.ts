@@ -17,11 +17,11 @@ vi.mock("../../../utils/constants", async (importOriginal) => {
   };
 });
 
-type LocalTestContext = {
-  container: AstroContainer;
-};
-
 describe("CodePreview", () => {
+  type LocalTestContext = {
+    container: AstroContainer;
+  };
+
   beforeEach<LocalTestContext>(async (context) => {
     context.container = await AstroContainer.create();
   });

@@ -24,12 +24,10 @@ import SearchView from "../../views/search-view/search-view.astro";
 
 export const getStaticPaths = (async ({ paginate }) => {
   const { entries } = await queryCollection(ROUTABLE_COLLECTIONS);
-  const routableEntries = entries.filter((entry) => {
-    if (entry.collection === "pages") {
-      return entry.id !== `${entry.locale}/404`;
-    }
-    return true;
-  });
+  const routableEntries = entries.filter(
+    (entry) =>
+      entry.collection !== "pages" || entry.id !== `${entry.locale}/404`
+  );
   const [listingPages, regularPages] = partitionByType(
     routableEntries,
     isListingRelatedEntries
@@ -133,8 +131,7 @@ const getPageConfig = (currentPage: typeof page): PageComponent => {
     )
   );
 
-  if (listingPages.has(collection)) return getListingPagesView(path);
-  return null;
+  return listingPages.has(collection) ? getListingPagesView(path) : null;
 };
 
 const SpecialPageView = getPageConfig(page);

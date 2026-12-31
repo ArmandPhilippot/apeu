@@ -79,7 +79,5 @@ export const getPagination = (config: PaginationConfig): number[] => {
  */
 export const renderPaginationLink =
   (route: string): ((pageNumber: number) => string) =>
-  (pageNumber: number): string => {
-    if (pageNumber === 1) return route;
-    return joinPaths(route, "page", `${pageNumber}/`);
-  };
+  (pageNumber: number): string =>
+    pageNumber === 1 ? route : joinPaths(route, "page", `${pageNumber}/`);

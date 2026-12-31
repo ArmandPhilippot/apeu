@@ -3,11 +3,11 @@ import type { ComponentProps } from "astro/types";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import Pagination from "./pagination.astro";
 
-type LocalTestContext = {
-  container: AstroContainer;
-};
-
 describe("Pagination", () => {
+  type LocalTestContext = {
+    container: AstroContainer;
+  };
+
   beforeEach<LocalTestContext>(async (context) => {
     context.container = await AstroContainer.create();
   });

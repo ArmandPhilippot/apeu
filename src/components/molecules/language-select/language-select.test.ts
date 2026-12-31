@@ -5,11 +5,11 @@ import LanguageSelect from "./language-select.astro";
 
 /* cSpell:ignore Français */
 
-type LocalTestContext = {
-  container: AstroContainer;
-};
-
 describe("LanguageSelect", () => {
+  type LocalTestContext = {
+    container: AstroContainer;
+  };
+
   beforeEach<LocalTestContext>(async (context) => {
     context.container = await AstroContainer.create();
   });

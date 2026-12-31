@@ -70,15 +70,17 @@ export function shikiDiffNotation(
 
           const tokenValue = getTokenValue(token);
 
-          if (tokenValue) {
-            /* We cannot use `child.children.shift()` because in addition of
-             * the diff token, the span could contain indentation. */
-            token.value = token.value.replace(tokenValue, "");
-            this.addClassToHast(line, [
-              diffClass,
-              tokenValue === "+" ? lineAddedClass : lineRemovedClass,
-            ]);
+          if (!tokenValue) {
+            continue;
           }
+
+          /* We cannot use `child.children.shift()` because in addition of
+           * the diff token, the span could contain indentation. */
+          token.value = token.value.replace(tokenValue, "");
+          this.addClassToHast(line, [
+            diffClass,
+            tokenValue === "+" ? lineAddedClass : lineRemovedClass,
+          ]);
         }
       }
     },

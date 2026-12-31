@@ -31,7 +31,7 @@ export const projects = defineCollection({
           publishedOn,
           repository,
           tags,
-          updatedOn,
+          updatedOn = publishedOn,
           ...project
         }) => {
           return {
@@ -43,7 +43,7 @@ export const projects = defineCollection({
               publishedOn,
               repository,
               tags,
-              updatedOn: updatedOn ?? publishedOn,
+              updatedOn,
             },
           };
         }

@@ -16,11 +16,11 @@ const SIZE_MAX_COLS_1FR_REGEX = /--size-max-cols: 1fr/;
 const DATA_TESTID_GRID_TEST_REGEX = /data-testid="grid-test"/;
 const ID_MY_GRID_REGEX = /id="my-grid"/;
 
-type LocalTestContext = {
-  container: AstroContainer;
-};
-
 describe("Grid Component", () => {
+  type LocalTestContext = {
+    container: AstroContainer;
+  };
+
   beforeEach<LocalTestContext>(async (context) => {
     context.container = await AstroContainer.create();
   });

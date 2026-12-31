@@ -9,7 +9,7 @@ import type { AvailableLocale, IconName } from "./tokens";
 import type { ConditionallyExtend, PatchExistingProperties } from "./utilities";
 
 export type Route = {
-  /** The label of the route. */
+  /** The human-readable text used to link to the route. */
   label: string;
   /** The pathname of the route. */
   path: string;
@@ -76,7 +76,7 @@ export type ReadingTime = {
    */
   inMinutes: number;
   /**
-   * The reading time in minutes and seconds.
+   * The exact reading time, split between full minutes and remaining seconds.
    */
   inMinutesAndSeconds: {
     minutes: number;

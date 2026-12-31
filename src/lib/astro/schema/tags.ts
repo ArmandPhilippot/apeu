@@ -9,14 +9,16 @@ export const tags = defineCollection({
       .extend({
         i18n: i18nSchema("tags").optional(),
       })
-      .transform(({ isDraft, publishedOn, updatedOn, ...tag }) => {
-        return {
-          ...tag,
-          meta: {
-            isDraft,
-            publishedOn,
-            updatedOn: updatedOn ?? publishedOn,
-          },
-        };
-      }),
+      .transform(
+        ({ isDraft, publishedOn, updatedOn = publishedOn, ...tag }) => {
+          return {
+            ...tag,
+            meta: {
+              isDraft,
+              publishedOn,
+              updatedOn,
+            },
+          };
+        }
+      ),
 });

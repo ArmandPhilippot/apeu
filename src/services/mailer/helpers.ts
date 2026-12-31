@@ -16,15 +16,12 @@ export type MailError = {
  * @param {unknown} data - The data to check.
  * @returns {boolean} True if the shape matches a MailError object.
  */
-export const isMailError = (data: unknown): data is MailError => {
-  if (!isObject(data) || !isKeyExistIn(data, "error")) return false;
-
-  return (
-    isObject(data.error) &&
-    isKeyExistIn(data.error, "formErrors") &&
-    Array.isArray(data.error.formErrors)
-  );
-};
+export const isMailError = (data: unknown): data is MailError =>
+  isObject(data) &&
+  isKeyExistIn(data, "error") &&
+  isObject(data.error) &&
+  isKeyExistIn(data.error, "formErrors") &&
+  Array.isArray(data.error.formErrors);
 
 /**
  * Check if the given data matches the MailSuccess shape.

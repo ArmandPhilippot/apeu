@@ -6,11 +6,11 @@ import { CONFIG } from "../../../utils/constants";
 import { toLowerCase } from "../../../utils/strings";
 import IdentityCard from "./identity-card.astro";
 
-type LocalTestContext = {
-  container: AstroContainer;
-};
-
 describe("IdentityCard", () => {
+  type LocalTestContext = {
+    container: AstroContainer;
+  };
+
   beforeEach<LocalTestContext>(async (context) => {
     context.container = await AstroContainer.create();
   });

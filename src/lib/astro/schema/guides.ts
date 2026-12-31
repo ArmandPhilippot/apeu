@@ -13,7 +13,14 @@ export const guides = defineCollection({
         tags: z.array(reference("tags")).optional(),
       })
       .transform(
-        ({ authors, isDraft, publishedOn, tags, updatedOn, ...guide }) => {
+        ({
+          authors,
+          isDraft,
+          publishedOn,
+          tags,
+          updatedOn = publishedOn,
+          ...guide
+        }) => {
           return {
             ...guide,
             meta: {
@@ -21,7 +28,7 @@ export const guides = defineCollection({
               isDraft,
               publishedOn,
               tags,
-              updatedOn: updatedOn ?? publishedOn,
+              updatedOn,
             },
           };
         }

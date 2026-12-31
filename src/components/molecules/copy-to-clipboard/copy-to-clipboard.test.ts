@@ -3,11 +3,11 @@ import type { ComponentProps } from "astro/types";
 import { beforeEach, describe, expect, it } from "vitest";
 import CopyToClipboard from "./copy-to-clipboard.astro";
 
-type LocalTestContext = {
-  container: AstroContainer;
-};
-
 describe("CopyToClipboard", () => {
+  type LocalTestContext = {
+    container: AstroContainer;
+  };
+
   beforeEach<LocalTestContext>(async (context) => {
     context.container = await AstroContainer.create();
   });

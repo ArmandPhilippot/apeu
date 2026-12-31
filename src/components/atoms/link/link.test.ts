@@ -3,11 +3,11 @@ import type { ComponentProps } from "astro/types";
 import { beforeEach, describe, expect, it } from "vitest";
 import Link from "./link.astro";
 
-type LocalTestContext = {
-  container: AstroContainer;
-};
-
 describe("Link", () => {
+  type LocalTestContext = {
+    container: AstroContainer;
+  };
+
   beforeEach<LocalTestContext>(async (context) => {
     context.container = await AstroContainer.create();
   });

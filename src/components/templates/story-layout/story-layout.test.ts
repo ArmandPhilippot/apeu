@@ -17,11 +17,11 @@ vi.mock("astro:content", async (importOriginal) => {
   };
 });
 
-type LocalTestContext = {
-  container: AstroContainer;
-};
-
 describe("StoryLayout", () => {
+  type LocalTestContext = {
+    container: AstroContainer;
+  };
+
   beforeEach<LocalTestContext>(async (context) => {
     context.container = await AstroContainer.create();
 

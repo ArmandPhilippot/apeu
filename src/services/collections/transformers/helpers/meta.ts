@@ -31,10 +31,8 @@ type CollectionMetaIcon = Partial<Record<AllKeysOf<Metadata>, Icon>>;
 
 const hasValue = <K extends keyof Metadata>(
   value: Metadata[K]
-): value is NonNullable<Metadata[K]> => {
-  if (isNullish(value)) return false;
-  return Array.isArray(value) ? value.length > 0 : true;
-};
+): value is NonNullable<Metadata[K]> =>
+  !isNullish(value) && (!Array.isArray(value) || value.length > 0);
 
 type MetaTransformConfig = {
   i18n: Omit<I18nContext, "locale">;
@@ -95,9 +93,9 @@ const transformAuthors = (
   if (showAuthorsIfAvailable === false || !hasValue(data.authors)) return null;
 
   const values = data.authors.map(({ isWebsiteOwner, name, website }) =>
-    website !== undefined && !isWebsiteOwner
-      ? { label: name, path: website }
-      : name
+    website === undefined || isWebsiteOwner
+      ? name
+      : { label: name, path: website }
   );
 
   return {

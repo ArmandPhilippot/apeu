@@ -6,11 +6,11 @@ import ListingPage from "./listing-page.astro";
 const DEFAULT_SIZE_MIN_COLS_REGEX = /--size-min-cols: 30em/;
 const PROVIDED_SIZE_MIN_COLS_REGEX = /--size-min-cols: 22em/;
 
-type LocalTestContext = {
-  container: AstroContainer;
-};
-
 describe("ListingPage", () => {
+  type LocalTestContext = {
+    container: AstroContainer;
+  };
+
   beforeEach<LocalTestContext>(async (context) => {
     context.container = await AstroContainer.create();
   });

@@ -55,11 +55,11 @@ vi.mock("../../../services/i18n", async (importOriginal) => {
   };
 });
 
-type LocalTestContext = {
-  container: AstroContainer;
-};
-
 describe("SettingsForm", () => {
+  type LocalTestContext = {
+    container: AstroContainer;
+  };
+
   beforeAll(() => {
     // cSpell:ignore Accueil
     const mockEntries = createMockEntries([

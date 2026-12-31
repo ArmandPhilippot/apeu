@@ -18,11 +18,11 @@ vi.mock("../../../services/i18n", async (importOriginal) => {
   };
 });
 
-type LocalTestContext = {
-  container: AstroContainer;
-};
-
 describe("SocialLink", () => {
+  type LocalTestContext = {
+    container: AstroContainer;
+  };
+
   beforeEach<LocalTestContext>(async (context) => {
     context.container = await AstroContainer.create();
   });

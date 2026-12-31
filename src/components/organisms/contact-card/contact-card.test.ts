@@ -5,11 +5,11 @@ import { useI18n } from "../../../services/i18n";
 import { CONFIG } from "../../../utils/constants";
 import ContactCard from "./contact-card.astro";
 
-type LocalTestContext = {
-  container: AstroContainer;
-};
-
 describe("ContactCard", () => {
+  type LocalTestContext = {
+    container: AstroContainer;
+  };
+
   beforeEach<LocalTestContext>(async (context) => {
     context.container = await AstroContainer.create();
   });

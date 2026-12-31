@@ -66,10 +66,8 @@ export const getLocaleFromPath = (path: string): AvailableLocale => {
  * @param {string} path - The path to split.
  * @returns {string[]} The path parts.
  */
-export const splitPath = (path: string): string[] => {
-  if (path === "") return [];
-  return normalize(path).split(sep).filter(Boolean);
-};
+export const splitPath = (path: string): string[] =>
+  path === "" ? [] : normalize(path).split(sep).filter(Boolean);
 
 /**
  * Returns cumulative path steps for a given path.

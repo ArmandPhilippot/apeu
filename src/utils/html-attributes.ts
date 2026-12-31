@@ -55,9 +55,5 @@ export const getSpacingVarFromGap = (
     return `${rowGap} ${colGap}`;
   }
 
-  if (typeof gap === "string") {
-    return getSpacingVarValue(gap);
-  }
-
-  return 0;
+  return typeof gap === "string" ? getSpacingVarValue(gap) : 0;
 };

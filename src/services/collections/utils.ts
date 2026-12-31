@@ -69,8 +69,7 @@ export const updateEntryTagsForLocale = <C extends CollectionKey>(
 export const updateEntriesTagsForLocale = <C extends CollectionKey>(
   entries: IndexedEntry<C>[],
   locale?: string
-): IndexedEntry<C>[] => {
-  if (locale === undefined) return entries;
-
-  return entries.map((entry) => updateEntryTagsForLocale(entry, locale));
-};
+): IndexedEntry<C>[] =>
+  locale === undefined
+    ? entries
+    : entries.map((entry) => updateEntryTagsForLocale(entry, locale));

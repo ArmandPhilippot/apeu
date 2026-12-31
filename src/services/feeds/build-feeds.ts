@@ -170,11 +170,10 @@ const getItemCategories = (entry: FeedCompatibleEntry) => {
 const getItemDescription = (
   entry: FeedCompatibleEntry,
   locale: AvailableLocale
-) => {
-  if (entry.collection === "blogroll") return entry.description[locale];
-
-  return entry.description;
-};
+) =>
+  entry.collection === "blogroll"
+    ? entry.description[locale]
+    : entry.description;
 
 const getRSSItem =
   (locale: AvailableLocale) =>

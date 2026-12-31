@@ -15,7 +15,7 @@ type Props = HTMLAttributes<"div"> & {
 const {
   "aria-label": ariaLabel,
   "aria-valuemax": ariaValueMax,
-  "aria-valuemin": ariaValueMin,
+  "aria-valuemin": ariaValueMin = 0,
   "aria-valuenow": ariaValueNow,
   class: className,
   current,
@@ -30,7 +30,7 @@ const progressValueFallback = current ? `${current}/${max}` : null;
   <progress
     aria-label={ariaLabel}
     aria-valuemax={ariaValueMax ?? max}
-    aria-valuemin={ariaValueMin ?? 0}
+    aria-valuemin={ariaValueMin}
     aria-valuenow={ariaValueNow ?? current}
     max={max}
     value={current}

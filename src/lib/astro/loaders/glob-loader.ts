@@ -1,14 +1,11 @@
 import { glob, type Loader } from "astro/loaders";
 import { CONFIG } from "../../../utils/constants";
 
-const getLocalesPattern = () => {
+const getLocalesPattern = () =>
   /* eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- The languages number could change so it is safe to expect that a single language is configured. */
-  if (CONFIG.LANGUAGES.AVAILABLE.length > 1) {
-    return `(${CONFIG.LANGUAGES.AVAILABLE.join("|")})`;
-  }
-
-  return CONFIG.LANGUAGES.DEFAULT;
-};
+  CONFIG.LANGUAGES.AVAILABLE.length > 1
+    ? `(${CONFIG.LANGUAGES.AVAILABLE.join("|")})`
+    : CONFIG.LANGUAGES.DEFAULT;
 
 const getLocalizedPattern = (pattern: string) => {
   const locales = getLocalesPattern();

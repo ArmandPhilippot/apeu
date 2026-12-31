@@ -13,10 +13,9 @@ import type {
 export function createMockI18n(): I18nContext {
   return {
     locale: "en",
-    translate: vi.fn<TranslateSingularKeys>((key, params) => {
-      if (params === undefined) return key;
-      return `${key}:${JSON.stringify(params)}`;
-    }),
+    translate: vi.fn<TranslateSingularKeys>((key, params) =>
+      params === undefined ? key : `${key}:${JSON.stringify(params)}`
+    ),
     translatePlural: vi.fn<TranslatePluralKeys>(
       (key, params) => `${key}:count=${params.count}`
     ),

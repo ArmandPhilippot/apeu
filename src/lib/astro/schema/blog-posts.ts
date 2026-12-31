@@ -20,7 +20,7 @@ export const blogPosts = defineCollection({
           isDraft,
           publishedOn,
           tags,
-          updatedOn,
+          updatedOn = publishedOn,
           ...post
         }) => {
           return {
@@ -31,7 +31,7 @@ export const blogPosts = defineCollection({
               isDraft,
               publishedOn,
               tags,
-              updatedOn: updatedOn ?? publishedOn,
+              updatedOn,
             },
           };
         }

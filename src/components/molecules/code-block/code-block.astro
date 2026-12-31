@@ -45,9 +45,7 @@ type Props = Omit<ComponentProps<typeof Figure>, "isFullWidth"> &
      */
     promptHost?: string | null | undefined;
     /**
-     * The username to display inside the prompt.
-     *
-     * @default user
+     * The username to display inside the prompt. Falls back to `user`.
      */
     promptUser?: string | null | undefined;
     /**

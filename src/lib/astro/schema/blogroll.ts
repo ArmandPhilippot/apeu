@@ -29,7 +29,14 @@ export const blogroll = defineCollection({
         url: z.url(),
       })
       .transform(
-        ({ inLanguages, isDraft, publishedOn, tags, updatedOn, ...blog }) => {
+        ({
+          inLanguages,
+          isDraft,
+          publishedOn,
+          tags,
+          updatedOn = publishedOn,
+          ...blog
+        }) => {
           return {
             ...blog,
             meta: {
@@ -37,7 +44,7 @@ export const blogroll = defineCollection({
               isDraft,
               publishedOn,
               tags,
-              updatedOn: updatedOn ?? publishedOn,
+              updatedOn,
             },
           };
         }

@@ -2,11 +2,11 @@ import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeEach, describe, expect, it } from "vitest";
 import TableOfContents from "./table-of-contents.astro";
 
-type LocalTestContext = {
-  container: AstroContainer;
-};
-
 describe("TableOfContents", () => {
+  type LocalTestContext = {
+    container: AstroContainer;
+  };
+
   beforeEach<LocalTestContext>(async (context) => {
     context.container = await AstroContainer.create();
   });
@@ -74,13 +74,11 @@ describe("TableOfContents", () => {
     const flattenHeadings = (
       nestedHeadings: typeof headings
     ): typeof headings =>
-      nestedHeadings.flatMap((heading) => {
-        if (heading.children !== undefined) {
-          return [heading, ...flattenHeadings(heading.children)];
-        }
-
-        return heading;
-      });
+      nestedHeadings.flatMap((heading) =>
+        heading.children === undefined
+          ? heading
+          : [heading, ...flattenHeadings(heading.children)]
+      );
 
     const listItems = [...result.matchAll(/<li/gs)];
 

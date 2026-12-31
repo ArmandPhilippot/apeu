@@ -126,13 +126,20 @@ const getPlugin = (
 
 const callResolveId = async (plugin: ObjectHookPlugin, id: string) =>
   plugin.resolveId.handler.call({} as ResolveIdThis, id, undefined, {
+    attributes: {},
+    importerAttributes: {},
+    importerPhase: "evaluation",
+    importerRawId: undefined,
     isEntry: false,
   });
 
 const callLoad = async (plugin: ObjectHookPlugin, id: string) =>
-  plugin.load.handler.call({} as LoadThis, id);
+  plugin.load.handler.call({} as LoadThis, id, {
+    attributes: {},
+    phase: "evaluation",
+    rawId: id,
+  });
 
-// eslint-disable-next-line @typescript-eslint/no-deprecated -- globSync is the mocked function under test.
 const globSyncMock = vi.mocked(globSync);
 
 describe("astro-stories", () => {

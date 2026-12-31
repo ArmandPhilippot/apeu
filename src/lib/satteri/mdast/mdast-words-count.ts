@@ -24,13 +24,11 @@ const findRoot = (
 };
 
 const flattenNlcstTree = (tree: RootContent[]): RootContent[] =>
-  tree.flatMap((child) => {
-    if (child.type === "ParagraphNode" || child.type === "SentenceNode") {
-      return flattenNlcstTree(child.children);
-    }
-
-    return child;
-  });
+  tree.flatMap((child) =>
+    child.type === "ParagraphNode" || child.type === "SentenceNode"
+      ? flattenNlcstTree(child.children)
+      : child
+  );
 
 const isWordNodeType = (node: RootContent) => node.type === "WordNode";
 

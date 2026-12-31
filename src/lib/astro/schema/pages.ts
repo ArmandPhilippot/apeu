@@ -10,14 +10,16 @@ export const pages = defineCollection({
       .extend({
         i18n: i18nSchema("pages").optional(),
       })
-      .transform(({ isDraft, publishedOn, updatedOn, ...page }) => {
-        return {
-          ...page,
-          meta: {
-            isDraft,
-            publishedOn,
-            updatedOn: updatedOn ?? publishedOn,
-          },
-        };
-      }),
+      .transform(
+        ({ isDraft, publishedOn, updatedOn = publishedOn, ...page }) => {
+          return {
+            ...page,
+            meta: {
+              isDraft,
+              publishedOn,
+              updatedOn,
+            },
+          };
+        }
+      ),
 });

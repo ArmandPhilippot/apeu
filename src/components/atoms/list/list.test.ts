@@ -5,11 +5,11 @@ import List from "./list.astro";
 
 const SPACING_MD_GAP_REGEX = /--gap: var\(--spacing-md\)/;
 
-type LocalTestContext = {
-  container: AstroContainer;
-};
-
 describe("List", () => {
+  type LocalTestContext = {
+    container: AstroContainer;
+  };
+
   beforeEach<LocalTestContext>(async (context) => {
     context.container = await AstroContainer.create();
   });

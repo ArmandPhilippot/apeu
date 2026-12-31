@@ -9,14 +9,16 @@ export const blogCategories = defineCollection({
       .extend({
         i18n: i18nSchema("blog.categories").optional(),
       })
-      .transform(({ isDraft, publishedOn, updatedOn, ...category }) => {
-        return {
-          ...category,
-          meta: {
-            isDraft,
-            publishedOn,
-            updatedOn: updatedOn ?? publishedOn,
-          },
-        };
-      }),
+      .transform(
+        ({ isDraft, publishedOn, updatedOn = publishedOn, ...category }) => {
+          return {
+            ...category,
+            meta: {
+              isDraft,
+              publishedOn,
+              updatedOn,
+            },
+          };
+        }
+      ),
 });

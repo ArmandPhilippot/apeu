@@ -54,14 +54,10 @@ const parseAttributeValue = (
     return expression;
   }
 
-  if (
-    (rawValue.startsWith('"') && rawValue.endsWith('"')) ||
+  return (rawValue.startsWith('"') && rawValue.endsWith('"')) ||
     (rawValue.startsWith("'") && rawValue.endsWith("'"))
-  ) {
-    return rawValue.slice(1, -1);
-  }
-
-  return rawValue;
+    ? rawValue.slice(1, -1)
+    : rawValue;
 };
 
 /**
@@ -148,11 +144,11 @@ const insertCodeBlockImport = (
 ): void => {
   const { data } = ctx;
 
-  if (data.codeBlockImported !== true) {
-    const importStatement = `import ${CODE_BLOCK_NAME} from "${CODE_BLOCK_PATH}";\n`;
-    ctx.insertBefore(node, { type: "mdxjsEsm", value: importStatement });
-    data.codeBlockImported = true;
-  }
+  if (data.codeBlockImported === true) return;
+
+  const importStatement = `import ${CODE_BLOCK_NAME} from "${CODE_BLOCK_PATH}";\n`;
+  ctx.insertBefore(node, { type: "mdxjsEsm", value: importStatement });
+  data.codeBlockImported = true;
 };
 
 /**

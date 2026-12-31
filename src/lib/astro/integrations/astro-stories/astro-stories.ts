@@ -111,7 +111,7 @@ export function astroStories({
 }: AstroStoriesConfig): AstroIntegration {
   const integrationName = "astro-stories";
   const pluginResolveIdFilter = `virtual:${integrationName}`;
-  const pluginLoadIdFilter = `\u{0}${pluginResolveIdFilter}`;
+  const pluginLoadIdFilter = resolveVirtualModuleId(pluginResolveIdFilter);
 
   return {
     name: integrationName,
@@ -170,16 +170,16 @@ export function astroStories({
                 resolveId: {
                   filter: { id: prefixRegex(pluginResolveIdFilter) },
                   handler(id) {
-                    if (id in modules) return resolveVirtualModuleId(id);
-                    return null;
+                    return id in modules ? resolveVirtualModuleId(id) : null;
                   },
                 },
                 load: {
                   filter: { id: prefixRegex(pluginLoadIdFilter) },
                   handler(id) {
                     const resolution = resolutionMap[id];
-                    if (resolution === undefined) return null;
-                    return modules[resolution];
+                    return resolution === undefined
+                      ? null
+                      : modules[resolution];
                   },
                 },
               },

@@ -69,15 +69,10 @@ const hasDraftProperty = <C extends CollectionKey>(
   };
 } => "meta" in entry.raw.data && "isDraft" in entry.raw.data.meta;
 
-const isDraftOnProd = (
-  entry: HasMeta<IndexedEntry<CollectionKey>>
-): boolean => {
-  if (hasDraftProperty(entry) && import.meta.env.PROD) {
-    return entry.raw.data.meta.isDraft;
-  }
-
-  return false;
-};
+const isDraftOnProd = (entry: HasMeta<IndexedEntry<CollectionKey>>): boolean =>
+  hasDraftProperty(entry) &&
+  import.meta.env.PROD &&
+  entry.raw.data.meta.isDraft;
 
 const matchesAuthors = (
   entry: HasMeta<IndexedEntry<CollectionKey>>,
@@ -92,14 +87,11 @@ const matchesAuthors = (
 const matchesCategories = (
   entry: HasMeta<IndexedEntry<CollectionKey>>,
   categories?: QueryCollectionWhere["categories"]
-): boolean => {
-  if (categories === undefined || categories.length === 0) return true;
-
-  return (
-    "category" in entry.raw.data.meta &&
-    categories.includes(entry.raw.data.meta.category.id)
-  );
-};
+): boolean =>
+  categories === undefined ||
+  categories.length === 0 ||
+  ("category" in entry.raw.data.meta &&
+    categories.includes(entry.raw.data.meta.category.id));
 
 const matchesCollections = (
   entry: IndexedEntry<CollectionKey>,
@@ -135,15 +127,12 @@ const matchesLocale = (
 const matchesTags = (
   entry: HasMeta<IndexedEntry<CollectionKey>>,
   tags?: QueryCollectionWhere["tags"]
-): boolean => {
-  if (tags === undefined || tags.length === 0) return true;
-
-  return (
-    "tags" in entry.raw.data.meta &&
+): boolean =>
+  tags === undefined ||
+  tags.length === 0 ||
+  ("tags" in entry.raw.data.meta &&
     Array.isArray(entry.raw.data.meta.tags) &&
-    entry.raw.data.meta.tags.some((ref) => tags.includes(ref.id))
-  );
-};
+    entry.raw.data.meta.tags.some((ref) => tags.includes(ref.id)));
 
 const hasMetaProperty = <C extends CollectionKey>(
   entry: IndexedEntry<C>
@@ -259,7 +248,7 @@ export type QueriedCollectionEntry<
 
 type QueriedCollection<C extends CollectionKey, F extends QueryMode> = {
   /**
-   * The queried collection entries.
+   * The entries matching the filters, limited by `first` and/or `after`.
    */
   entries: QueriedCollectionEntry<C, F>[];
   /**

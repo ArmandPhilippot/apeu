@@ -2,11 +2,11 @@ import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeEach, describe, expect, it } from "vitest";
 import Blockquote from "./blockquote.astro";
 
-type LocalTestContext = {
-  container: AstroContainer;
-};
-
 describe("blockquote", () => {
+  type LocalTestContext = {
+    container: AstroContainer;
+  };
+
   beforeEach<LocalTestContext>(async (context) => {
     context.container = await AstroContainer.create();
   });

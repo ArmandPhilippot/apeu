@@ -3,11 +3,11 @@ import type { ComponentProps } from "astro/types";
 import { beforeEach, describe, expect, it } from "vitest";
 import ProgressBar from "./progress-bar.astro";
 
-type LocalTestContext = {
-  container: AstroContainer;
-};
-
 describe("ProgressBar", () => {
+  type LocalTestContext = {
+    container: AstroContainer;
+  };
+
   beforeEach<LocalTestContext>(async (context) => {
     context.container = await AstroContainer.create();
   });

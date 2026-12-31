@@ -12,15 +12,17 @@ export const notes = defineCollection({
         i18n: i18nSchema("notes").optional(),
         tags: z.array(reference("tags")).optional(),
       })
-      .transform(({ isDraft, publishedOn, tags, updatedOn, ...note }) => {
-        return {
-          ...note,
-          meta: {
-            isDraft,
-            publishedOn,
-            tags,
-            updatedOn: updatedOn ?? publishedOn,
-          },
-        };
-      }),
+      .transform(
+        ({ isDraft, publishedOn, tags, updatedOn = publishedOn, ...note }) => {
+          return {
+            ...note,
+            meta: {
+              isDraft,
+              publishedOn,
+              tags,
+              updatedOn,
+            },
+          };
+        }
+      ),
 });
